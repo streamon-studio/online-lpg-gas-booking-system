@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel - Metro LPG Agency</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <main>
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1>Agency Admin Panel</h1>
+          <p>Manage refill bookings, cylinder stock &amp; pricing, new connection KYC, and backend server connection.</p>
+        </div>
+        <div id="adminHeaderActions" class="hidden" style="display:flex;gap:8px;align-items:center;">
+          <button type="button" id="adminRefreshBtn" class="btn btn-sm btn-outline">Refresh Data</button>
+          <button type="button" id="adminLogoutBtn" class="btn btn-sm btn-danger">Logout</button>
+        </div>
+      </div>
+
+      <div id="adminAlert" aria-live="polite"></div>
+
+      <!-- Admin Login View -->
+      <section id="adminLoginSection" class="auth-wrap">
+        <div class="card">
+          <div class="card-header">
+            <h2>Admin Sign In</h2>
+            <span class="badge badge-confirmed">Backend Access</span>
+          </div>
+          <div class="card-body">
+            <form id="adminLoginForm">
+              <div class="form-group">
+                <label for="adminUsername">Admin Username or Email</label>
+                <input type="text" id="adminUsername" class="form-control" autocomplete="username" placeholder="admin" required />
+              </div>
+              <div class="form-group">
+                <label for="adminPassword">Password</label>
+                <input type="password" id="adminPassword" class="form-control" autocomplete="current-password" placeholder="Enter admin password" required />
+              </div>
+              <button type="submit" id="adminLoginSubmitBtn" class="btn btn-navy" style="width:100%;">Login to Admin Panel</button>
+            </form>
+
+            <div class="demo-box">
+              <strong>Simple Default Admin Credentials:</strong><br />
+              Username: <span class="mono">admin</span> (or <span class="mono">admin@metrolpg.in</span>)<br />
+              Password: <span class="mono">admin123</span>
+              <div style="margin-top:8px;">
+                <button type="button" id="fillDemoAdminBtn" class="btn btn-sm btn-outline">Fill Default Credentials</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Admin Dashboard Console -->
+      <section id="adminConsoleSection" class="hidden">
+        <div class="admin-shell">
+          <aside class="admin-sidebar" aria-label="Admin Navigation">
+            <button type="button" class="admin-tab-btn active" data-tab="overview">Overview</button>
+            <button type="button" class="admin-tab-btn" data-tab="bookings">
+              <span>Bookings</span>
+              <span id="pendingBookingCount" class="badge badge-pending">0</span>
+            </button>
+            <button type="button" class="admin-tab-btn" data-tab="inventory">Inventory &amp; Rates</button>
+            <button type="button" class="admin-tab-btn" data-tab="connections">
+              <span>New Connections</span>
+              <span id="pendingConnCount" class="badge badge-pending">0</span>
+            </button>
+            <button type="button" class="admin-tab-btn" data-tab="people">Consumers &amp; Staff</button>
+            <button type="button" class="admin-tab-btn" data-tab="settings">Backend Settings</button>
+          </aside>
+
+          <div>
+            <!-- Overview Tab -->
+            <div id="tab-overview" class="admin-tab-panel">
+              <div class="stat-grid" id="overviewStats"></div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h2>Recent Refill Orders</h2>
+                  <button type="button" class="btn btn-sm btn-outline" id="gotoBookingsBtn">Manage All Bookings</button>
+                </div>
+                <div class="card-body" style="padding:0;">
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Booking ID</th>
+                          <th scope="col">Consumer</th>
+                          <th scope="col">Cylinder</th>
+                          <th scope="col">Amount</th>
+                          <th scope="col">Status</th>
+                          <th scope="col">Staff</th>
+                        </tr>
+                      </thead>
+                      <tbody id="overviewBookingsBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bookings Tab -->
+            <div id="tab-bookings" class="admin-tab-panel hidden">
+              <div class="card">
+                <div class="card-header">
+                  <h2>Manage Refill Bookings</h2>
+                </div>
+                <div class="card-body">
+                  <div class="toolbar">
+                    <div class="toolbar-group">
+                      <input type="text" id="bookingSearchInput" class="form-control" style="width:240px;" placeholder="Search ID, name, phone..." />
+                      <select id="bookingStatusFilter" class="form-control" style="width:170px;">
+                        <option value="ALL">All Statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Confirmed">Confirmed</option>
+                        <option value="Out for Delivery">Out for Delivery</option>
+                        <option value="Delivered">Delivered</option>
+                        <option value="Cancelled">Cancelled</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Order Details</th>
+                          <th scope="col">Consumer &amp; Address</th>
+                          <th scope="col">Status &amp; Payment</th>
+                          <th scope="col">Delivery Staff</th>
+                          <th scope="col">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody id="adminBookingsBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Inventory & Rates Tab -->
+            <div id="tab-inventory" class="admin-tab-panel hidden">
+              <div class="card">
+                <div class="card-header">
+                  <h2>Cylinder Stock &amp; Unit Pricing</h2>
+                </div>
+                <div class="card-body" style="padding:0;">
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Cylinder Type</th>
+                          <th scope="col">Unit Rate (INR)</th>
+                          <th scope="col">Godown Stock</th>
+                          <th scope="col">Delivery Estimate</th>
+                          <th scope="col">Update</th>
+                        </tr>
+                      </thead>
+                      <tbody id="inventoryBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- New Connections Tab -->
+            <div id="tab-connections" class="admin-tab-panel hidden">
+              <div class="card">
+                <div class="card-header">
+                  <h2>New Gas Connection Requests</h2>
+                </div>
+                <div class="card-body" style="padding:0;">
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Application</th>
+                          <th scope="col">Applicant &amp; KYC</th>
+                          <th scope="col">Package &amp; Address</th>
+                          <th scope="col">Status / Consumer No</th>
+                          <th scope="col">Review</th>
+                        </tr>
+                      </thead>
+                      <tbody id="connectionsBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Consumers & Staff Tab -->
+            <div id="tab-people" class="admin-tab-panel hidden">
+              <div class="grid-2">
+                <div class="card">
+                  <div class="card-header">
+                    <h2>Add Registered Consumer</h2>
+                  </div>
+                  <div class="card-body">
+                    <form id="adminAddCustomerForm">
+                      <div class="form-grid">
+                        <div class="form-group">
+                          <label for="newCustName">Full Name</label>
+                          <input type="text" id="newCustName" class="form-control" required />
+                        </div>
+                        <div class="form-group">
+                          <label for="newCustPhone">Mobile</label>
+                          <input type="tel" id="newCustPhone" class="form-control" inputmode="numeric" pattern="[0-9]{10}" required />
+                        </div>
+                        <div class="form-group">
+                          <label for="newCustEmail">Email</label>
+                          <input type="email" id="newCustEmail" class="form-control" required />
+                        </div>
+                        <div class="form-group">
+                          <label for="newCustPin">Pincode</label>
+                          <input type="text" id="newCustPin" class="form-control" inputmode="numeric" pattern="[0-9]{6}" required />
+                        </div>
+                        <div class="form-group full">
+                          <label for="newCustAddr">Address</label>
+                          <input type="text" id="newCustAddr" class="form-control" required />
+                        </div>
+                      </div>
+                      <div style="margin-top:12px;">
+                        <button type="submit" class="btn btn-sm btn-navy">Create Consumer</button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <div class="card-header">
+                    <h2>Add Delivery Staff</h2>
+                  </div>
+                  <div class="card-body">
+                    <form id="adminAddStaffForm">
+                      <div class="form-group">
+                        <label for="newStaffName">Staff Name</label>
+                        <input type="text" id="newStaffName" class="form-control" required />
+                      </div>
+                      <div class="form-group">
+                        <label for="newStaffPhone">Mobile</label>
+                        <input type="tel" id="newStaffPhone" class="form-control" inputmode="numeric" pattern="[0-9]{10}" required />
+                      </div>
+                      <div class="form-group">
+                        <label for="newStaffZone">Delivery Route / Zone</label>
+                        <input type="text" id="newStaffZone" class="form-control" placeholder="e.g. Sector 5 - 8" required />
+                      </div>
+                      <button type="submit" class="btn btn-sm btn-primary">Add Staff Member</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h2>Registered Consumers</h2>
+                </div>
+                <div class="card-body" style="padding:0;">
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Consumer No</th>
+                          <th scope="col">Name</th>
+                          <th scope="col">Contact</th>
+                          <th scope="col">Type</th>
+                          <th scope="col">Address</th>
+                        </tr>
+                      </thead>
+                      <tbody id="customersTableBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h2>Delivery Staff Roster</h2>
+                </div>
+                <div class="card-body" style="padding:0;">
+                  <div class="table-wrap">
+                    <table class="data-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">ID</th>
+                          <th scope="col">Name</th>
+                          <th scope="col">Phone</th>
+                          <th scope="col">Zone</th>
+                          <th scope="col">Status</th>
+                          <th scope="col">Action</th>
+                        </tr>
+                      </thead>
+                      <tbody id="staffTableBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Backend Settings Tab -->
+            <div id="tab-settings" class="admin-tab-panel hidden">
+              <div class="card">
+                <div class="card-header">
+                  <h2>Backend API Connection &amp; Data Tools</h2>
+                </div>
+                <div class="card-body">
+                  <div id="backendStatusSummary" class="alert alert-info">Checking backend status...</div>
+
+                  <form id="backendUrlForm">
+                    <div class="form-group">
+                      <label for="customBackendUrl">Remote / Local Backend Server URL</label>
+                      <input
+                        type="url"
+                        id="customBackendUrl"
+                        class="form-control"
+                        placeholder="https://your-lpg-backend.onrender.com or http://localhost:5000"
+                      />
+                      <span class="form-hint">
+                        Leave empty to auto-detect a local backend on port 5000 or run in static Browser Storage Mode on GitHub Pages.
+                      </span>
+                    </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                      <button type="submit" class="btn btn-navy btn-sm">Save &amp; Test Connection</button>
+                      <button type="button" id="clearBackendUrlBtn" class="btn btn-outline btn-sm">Use Browser Storage Mode</button>
+                    </div>
+                  </form>
+
+                  <hr style="border:none;border-top:1px solid var(--border);margin:20px 0;" />
+
+                  <h3 style="margin-top:0;font-size:15px;color:var(--navy);">Database Backup &amp; Demo Reset</h3>
+                  <p style="font-size:13px;color:var(--text-muted);margin-top:4px;">
+                    Export your current bookings and customer data as a JSON file, or reset demo records back to defaults.
+                  </p>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" id="exportBackupBtn" class="btn btn-outline btn-sm">Download JSON Backup</button>
+                    <button type="button" id="resetDemoBtn" class="btn btn-danger btn-sm">Reset Demo Data</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

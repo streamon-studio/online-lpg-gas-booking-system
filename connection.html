@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apply for New Connection - Metro LPG Agency</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <main>
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1>New LPG Connection Application</h1>
+          <p>Submit KYC details to request a new domestic or commercial gas connection.</p>
+        </div>
+        <a href="track.html" class="btn btn-outline btn-sm">Track Existing Application</a>
+      </div>
+
+      <div id="connectionAlert" aria-live="polite"></div>
+
+      <div id="connectionFormCard" class="layout-sidebar-right">
+        <div class="card">
+          <div class="card-header">
+            <h2>Applicant &amp; Connection Details</h2>
+          </div>
+          <div class="card-body">
+            <form id="connectionForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="applicantName">Applicant Full Name <span class="req">*</span></label>
+                  <input type="text" id="applicantName" class="form-control" autocomplete="name" placeholder="As per government ID" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="connPhone">Mobile Number <span class="req">*</span></label>
+                  <input type="tel" id="connPhone" class="form-control" autocomplete="tel" inputmode="numeric" placeholder="10-digit mobile" pattern="[0-9]{10}" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="connEmail">Email Address <span class="req">*</span></label>
+                  <input type="email" id="connEmail" class="form-control" autocomplete="email" placeholder="applicant@example.com" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="connPincode">Area Pincode <span class="req">*</span></label>
+                  <input type="text" id="connPincode" class="form-control" autocomplete="postal-code" inputmode="numeric" placeholder="6-digit pincode" pattern="[0-9]{6}" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="idType">KYC Document Type <span class="req">*</span></label>
+                  <select id="idType" class="form-control">
+                    <option value="Aadhaar Card">Aadhaar Card</option>
+                    <option value="Voter ID">Voter ID</option>
+                    <option value="Passport">Passport</option>
+                    <option value="Driving License">Driving License</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="idLast4">ID Last 4 Digits <span class="req">*</span></label>
+                  <input type="text" id="idLast4" class="form-control" maxlength="4" inputmode="numeric" pattern="[0-9A-Za-z]{4}" placeholder="e.g. 4821" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="connectionType">Connection Category</label>
+                  <select id="connectionType" class="form-control">
+                    <option value="Domestic 14.2 kg">Domestic 14.2 kg</option>
+                    <option value="Commercial 19 kg">Commercial 19 kg</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="packageType">Equipment Package</label>
+                  <select id="packageType" class="form-control">
+                    <option value="Single Cylinder + Regulator">Single Cylinder + Regulator</option>
+                    <option value="Double Bottle Connection (DBC)">Double Bottle Connection (DBC)</option>
+                  </select>
+                </div>
+
+                <div class="form-group full">
+                  <label for="connAddress">Installation Address <span class="req">*</span></label>
+                  <textarea id="connAddress" class="form-control" placeholder="Complete residential or business address" required></textarea>
+                </div>
+              </div>
+
+              <div style="margin-top: 18px;">
+                <button type="submit" id="submitConnBtn" class="btn btn-primary">Submit Connection Application</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div class="card-header">
+            <h3>Verification Checklist</h3>
+          </div>
+          <div class="card-body">
+            <ul style="margin:0;padding-left:18px;font-size:14px;color:#526071;">
+              <li style="margin-bottom:8px;">Provide active mobile number for SMS and delivery updates.</li>
+              <li style="margin-bottom:8px;">Agency admin verifies KYC and issues a Consumer Number (e.g. <span class="mono">CN-100103</span>).</li>
+              <li style="margin-bottom:8px;">Once approved, log into the Customer Portal using your email and default password <span class="mono">user123</span>.</li>
+              <li>Security deposit and installation charges are settled at delivery.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+
+      <div id="connReceiptCard" class="card hidden">
+        <div class="card-header">
+          <h2>Application Reference Slip</h2>
+          <a id="connTrackLink" href="track.html" class="btn btn-sm btn-navy">Track Approval Status</a>
+        </div>
+        <div class="card-body" id="connReceiptBody"></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/connection.js"></script>
+</body>
+</html>

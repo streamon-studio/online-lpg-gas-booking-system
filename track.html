@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Booking Status - Metro LPG Agency</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <main>
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1>Track Refill Booking &amp; Application</h1>
+          <p>Look up live delivery progress using your Booking ID, Application ID, Consumer Number, or Mobile.</p>
+        </div>
+      </div>
+
+      <div class="card no-print">
+        <div class="card-body">
+          <form id="trackForm" style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;">
+            <div class="form-group" style="flex:1;min-width:240px;margin-bottom:0;">
+              <label for="trackQuery">Booking ID / Application ID / Consumer No / Mobile</label>
+              <input type="text" id="trackQuery" class="form-control" placeholder="e.g. LPG-2026-1002 or CONN-2026-201" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Track Status</button>
+          </form>
+          <div style="margin-top:10px;font-size:13px;color:#526071;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <span>Quick examples:</span>
+            <button type="button" class="btn btn-sm btn-outline sample-q" data-q="LPG-2026-1001">LPG-2026-1001</button>
+            <button type="button" class="btn btn-sm btn-outline sample-q" data-q="LPG-2026-1002">LPG-2026-1002</button>
+            <button type="button" class="btn btn-sm btn-outline sample-q" data-q="LPG-2026-1003">LPG-2026-1003</button>
+            <button type="button" class="btn btn-sm btn-outline sample-q" data-q="CONN-2026-201">CONN-2026-201</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="trackAlert" aria-live="polite"></div>
+      <div id="trackResult" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/track.js"></script>
+</body>
+</html>

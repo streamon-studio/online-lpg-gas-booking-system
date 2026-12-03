@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Cylinder Refill - Metro LPG Agency</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <main>
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1>Book LPG Cylinder Refill</h1>
+          <p>Fill in your consumer details and delivery address to generate an instant booking slip.</p>
+        </div>
+        <a href="customer.html" class="btn btn-outline btn-sm no-print">Sign in to Auto-Fill</a>
+      </div>
+
+      <div id="bookingAlert" aria-live="polite"></div>
+
+      <div id="bookingFormWrap" class="layout-sidebar-right">
+        <div class="card">
+          <div class="card-header">
+            <h2>Refill Booking Form</h2>
+            <span id="loggedInTag" class="badge badge-confirmed hidden"></span>
+          </div>
+          <div class="card-body">
+            <form id="refillBookingForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="consumerNo">Consumer Number</label>
+                  <input type="text" id="consumerNo" class="form-control" autocomplete="off" placeholder="e.g. CN-100101 (optional for walk-in)" />
+                  <span class="form-hint">Leave blank if booking as an unregistered walk-in customer.</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="customerName">Consumer Full Name <span class="req">*</span></label>
+                  <input type="text" id="customerName" class="form-control" autocomplete="name" placeholder="Enter full name" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="phone">Mobile Number <span class="req">*</span></label>
+                  <input type="tel" id="phone" class="form-control" autocomplete="tel" inputmode="numeric" placeholder="10-digit mobile number" pattern="[0-9]{10}" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="pincode">Area Pincode <span class="req">*</span></label>
+                  <input type="text" id="pincode" class="form-control" autocomplete="postal-code" inputmode="numeric" placeholder="6-digit pincode" pattern="[0-9]{6}" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="cylinderId">Cylinder Type <span class="req">*</span></label>
+                  <select id="cylinderId" class="form-control" required></select>
+                </div>
+
+                <div class="form-group">
+                  <label for="quantity">Quantity <span class="req">*</span></label>
+                  <select id="quantity" class="form-control">
+                    <option value="1">1 Cylinder</option>
+                    <option value="2">2 Cylinders</option>
+                    <option value="3">3 Cylinders</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="deliverySlot">Preferred Delivery Slot</label>
+                  <select id="deliverySlot" class="form-control">
+                    <option value="Morning (8 AM - 12 PM)">Morning (8 AM - 12 PM)</option>
+                    <option value="Afternoon (12 PM - 4 PM)">Afternoon (12 PM - 4 PM)</option>
+                    <option value="Evening (4 PM - 8 PM)">Evening (4 PM - 8 PM)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="paymentMode">Payment Mode</label>
+                  <select id="paymentMode" class="form-control">
+                    <option value="Cash on Delivery">Cash on Delivery</option>
+                    <option value="UPI on Delivery">UPI on Delivery</option>
+                    <option value="Online Paid">Online Paid (Prepaid Ref)</option>
+                  </select>
+                </div>
+
+                <div class="form-group full">
+                  <label for="address">Full Delivery Address <span class="req">*</span></label>
+                  <textarea id="address" class="form-control" autocomplete="street-address" placeholder="House / Flat No., Building, Street, Landmark" required></textarea>
+                </div>
+              </div>
+
+              <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <button type="submit" id="submitBookingBtn" class="btn btn-primary">Confirm Refill Booking</button>
+                <button type="reset" class="btn btn-outline">Clear Form</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div class="card-header">
+            <h3>Order Summary</h3>
+          </div>
+          <div class="card-body">
+            <ul class="summary-list">
+              <li><span>Selected Cylinder</span><strong id="sumCylinder">-</strong></li>
+              <li><span>Stock Available</span><span id="sumStock" class="mono">-</span></li>
+              <li><span>Unit Rate</span><span id="sumRate" class="mono">-</span></li>
+              <li><span>Quantity</span><span id="sumQty" class="mono">1</span></li>
+              <li><span>Delivery Charge</span><span class="mono">Free</span></li>
+              <li class="total-row"><span>Total Payable</span><span id="sumTotal" class="mono">Rs. 0</span></li>
+            </ul>
+            <p class="form-hint" style="margin-top: 12px;">
+              Keep your empty cylinder and consumer passbook ready at the time of delivery.
+            </p>
+          </div>
+        </aside>
+      </div>
+
+      <div id="receiptCard" class="card hidden">
+        <div class="card-header">
+          <h2>Booking Confirmation &amp; Cash Memo</h2>
+          <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="copyBookingIdBtn" class="btn btn-sm btn-outline">Copy Booking ID</button>
+            <button type="button" id="printReceiptBtn" class="btn btn-sm btn-navy">Print Slip</button>
+            <a id="trackReceiptLink" href="track.html" class="btn btn-sm btn-outline">Track Status</a>
+            <button type="button" id="bookAnotherBtn" class="btn btn-sm btn-primary">Book Another</button>
+          </div>
+        </div>
+        <div class="card-body" id="receiptBody"></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/book.js"></script>
+</body>
+</html>

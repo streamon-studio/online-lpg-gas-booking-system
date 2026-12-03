@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Portal - Metro LPG Agency</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <main>
+    <div class="container">
+      <div class="page-header">
+        <div>
+          <h1>Consumer Portal</h1>
+          <p>Sign in to view your LPG connection profile, refill history, or book a quick cylinder.</p>
+        </div>
+      </div>
+
+      <div id="customerAlert" aria-live="polite"></div>
+
+      <div id="customerAuthSection" class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2>Customer Login</h2>
+          </div>
+          <div class="card-body">
+            <form id="customerLoginForm">
+              <div class="form-group">
+                <label for="custIdentifier">Email / Consumer Number / Mobile</label>
+                <input type="text" id="custIdentifier" class="form-control" autocomplete="username" placeholder="ravi@example.com or CN-100101" required />
+              </div>
+              <div class="form-group">
+                <label for="custPassword">Password</label>
+                <input type="password" id="custPassword" class="form-control" autocomplete="current-password" placeholder="Enter password" required />
+              </div>
+              <button type="submit" class="btn btn-navy" style="width:100%;">Sign In to Consumer Portal</button>
+            </form>
+
+            <div class="demo-box">
+              <strong>Demo Consumer Login:</strong><br />
+              Email / ID: <span class="mono">ravi@example.com</span> or <span class="mono">CN-100101</span><br />
+              Password: <span class="mono">user123</span>
+              <div style="margin-top:8px;">
+                <button type="button" id="fillDemoCustomerBtn" class="btn btn-sm btn-outline">Fill Demo Login</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>New Consumer Registration</h2>
+          </div>
+          <div class="card-body">
+            <form id="customerRegisterForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="regName">Full Name <span class="req">*</span></label>
+                  <input type="text" id="regName" class="form-control" autocomplete="name" required />
+                </div>
+                <div class="form-group">
+                  <label for="regPhone">Mobile Number <span class="req">*</span></label>
+                  <input type="tel" id="regPhone" class="form-control" autocomplete="tel" inputmode="numeric" pattern="[0-9]{10}" required />
+                </div>
+                <div class="form-group">
+                  <label for="regEmail">Email Address <span class="req">*</span></label>
+                  <input type="email" id="regEmail" class="form-control" autocomplete="email" required />
+                </div>
+                <div class="form-group">
+                  <label for="regPincode">Pincode <span class="req">*</span></label>
+                  <input type="text" id="regPincode" class="form-control" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{6}" required />
+                </div>
+                <div class="form-group">
+                  <label for="regType">Connection Type</label>
+                  <select id="regType" class="form-control">
+                    <option value="Domestic 14.2 kg">Domestic 14.2 kg</option>
+                    <option value="Commercial 19 kg">Commercial 19 kg</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="regPassword">Create Password <span class="req">*</span></label>
+                  <input type="password" id="regPassword" class="form-control" autocomplete="new-password" minlength="4" required />
+                </div>
+                <div class="form-group full">
+                  <label for="regAddress">Delivery Address <span class="req">*</span></label>
+                  <textarea id="regAddress" class="form-control" autocomplete="street-address" required></textarea>
+                </div>
+              </div>
+              <div style="margin-top:14px;">
+                <button type="submit" class="btn btn-primary" style="width:100%;">Create Consumer Account</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div id="customerDashboard" class="hidden">
+        <div class="card">
+          <div class="card-header">
+            <h2 id="custWelcomeTitle">Consumer Profile</h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="book.html" class="btn btn-sm btn-primary">Book New Refill</a>
+              <button type="button" id="customerLogoutBtn" class="btn btn-sm btn-outline">Logout</button>
+            </div>
+          </div>
+          <div class="card-body" id="custProfileBody"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>My Refill Booking History</h2>
+          </div>
+          <div class="card-body" style="padding:0;">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Booking ID</th>
+                    <th scope="col">Cylinder</th>
+                    <th scope="col">Amount</th>
+                    <th scope="col">Payment</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Booked On</th>
+                    <th scope="col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="custBookingsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/customer.js"></script>
+</body>
+</html>

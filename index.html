@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Metro LPG Agency - Online Gas Booking System</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <main>
+    <div class="container">
+      <section class="hero-box">
+        <div>
+          <span class="hero-kicker">Online Consumer Services</span>
+          <h1>Book Your LPG Gas Cylinder Refill Online</h1>
+          <p class="hero-lead">
+            Order domestic and commercial LPG cylinder refills, apply for a new gas connection,
+            and check live delivery status from one simple portal.
+          </p>
+          <div class="hero-actions">
+            <a href="book.html" class="btn btn-primary">Book Cylinder Refill</a>
+            <a href="connection.html" class="btn btn-outline">Apply New Connection</a>
+            <a href="customer.html" class="btn btn-navy">Customer Login</a>
+          </div>
+          <ul class="hero-note-list">
+            <li>Fast doorstep cylinder delivery</li>
+            <li>Cash on Delivery, UPI &amp; Online options</li>
+            <li>Live booking &amp; dispatch tracking</li>
+            <li>Direct agency admin verification</li>
+          </ul>
+        </div>
+
+        <aside class="quick-lookup-box">
+          <h2>Quick Booking &amp; Application Track</h2>
+          <p>Enter your Booking ID, Application ID, Consumer Number, or registered mobile number.</p>
+          <form id="quickTrackForm">
+            <div class="form-group">
+              <label for="quickTrackInput">Reference / Consumer Number</label>
+              <input
+                type="text"
+                id="quickTrackInput"
+                class="form-control"
+                placeholder="e.g. LPG-2026-1002 or CN-100101"
+                required
+              />
+            </div>
+            <button type="submit" class="btn btn-navy" style="width: 100%;">Check Status</button>
+          </form>
+          <div class="demo-box" style="margin-top: 12px;">
+            <strong>Sample IDs:</strong> <span class="mono">LPG-2026-1002</span>, <span class="mono">CONN-2026-201</span><br />
+            <strong>Admin Login:</strong> <a href="admin.html">admin.html</a> (<span class="mono">admin / admin123</span>)
+          </div>
+        </aside>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Current LPG Cylinder Tariffs &amp; Godown Stock</h2>
+          <a href="book.html" class="btn btn-sm btn-primary">Proceed to Booking</a>
+        </div>
+        <div class="card-body" style="padding: 0;">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Cylinder Type</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Rate (INR)</th>
+                  <th scope="col">Est. Delivery</th>
+                  <th scope="col">Availability</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody id="tariffTableBody">
+                <tr>
+                  <td colspan="6">Loading current tariff list...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid-3">
+        <div class="step-card">
+          <span class="step-num">1</span>
+          <h3>Submit Refill Request</h3>
+          <p>Select your cylinder type (14.2 kg, 5 kg, or 19 kg), delivery slot, and address on the booking page.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">2</span>
+          <h3>Agency Confirmation</h3>
+          <p>The distributor confirms stock from the admin console and assigns a delivery staff member to your route.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">3</span>
+          <h3>Doorstep Delivery &amp; Receipt</h3>
+          <p>Pay via Cash or UPI upon delivery, check weight/seal on arrival, and print your digital receipt anytime.</p>
+        </div>
+      </section>
+
+      <section class="safety-banner">
+        <h3>Domestic LPG Safety Reminders</h3>
+        <ul>
+          <li>Always turn off the cylinder regulator knob before going to bed or leaving home for extended periods.</li>
+          <li>Check the cylinder safety seal and expiry date on the Suraksha rubber hose periodically.</li>
+          <li>If you smell gas, do not operate electrical switches or light flames. Open windows and call <strong>1906</strong>.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
